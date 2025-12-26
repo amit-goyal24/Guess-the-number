@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Guess Number</title>
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#f4f7fb;
+      font-family:Arial;
+      color:#000;
+    }
+
+    .box{
+      background:#fff;
+      padding:30px;
+      border-radius:10px;
+      text-align:center;
+      width:380px;
+      box-shadow:0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h3{
+      font-size:24px;
+      margin-bottom:20px;
+    }
+
+    input{
+      padding:8px;
+      font-size:16px;
+      width:140px;
+    }
+
+    button{
+      padding:8px 14px;
+      font-size:16px;
+      margin-left:8px;
+      cursor:pointer;
+    }
+
+    .msg{
+      margin-top:15px;
+      font-size:18px;
+      font-weight:bold;
+    }
+
+    .at{
+      margin-top:10px;
+      font-size:16px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box" id="app"></div>
+
+<script>
+  let num = Math.floor(Math.random()*100)+1
+  let left = 10
+
+  let app = document.getElementById("app")
+
+  let h = document.createElement("h3")
+  h.innerText = "Guess the Number (1-100)"
+
+  let inp = document.createElement("input")
+  inp.type = "number"
+  inp.placeholder = "Your guess"
+
+  let btn = document.createElement("button")
+  btn.innerText = "Submit"
+
+  let at = document.createElement("div")
+  at.className = "at"
+  at.innerText = "Attempts Left: " + left
+
+  let msg = document.createElement("div")
+  msg.className = "msg"
+
+  app.append(h, inp, btn, at, msg)
+
+  btn.addEventListener("click", function(){
+    let g = Number(inp.value)
+    if(g < 1 || g > 100) return msg.innerText = "Enter number 1-100"
+
+    left--
+
+    if(g > num) msg.innerText = "Too High"
+    else if(g < num) msg.innerText = "Too Low"
+    else{
+      msg.innerText = "Correct! You won 🎉"
+      btn.disabled = inp.disabled = true
+      return
+    }
+
+    at.innerText = "Attempts Left: " + left
+
+    if(left == 0){
+      msg.innerText = "Game Over! Number was " + num
+      btn.disabled = inp.disabled = true
+    }
+
+    inp.value = ""
+  })
+</script>
+
+</body>
+</html>
